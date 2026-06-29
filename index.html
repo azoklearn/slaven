@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Slaven · Luxury Personal Shopper — You want, just ask</title>
+<meta name="description" content="Slaven.luxury — Personal shopper de luxe à Paris et Monaco. Sourcing confidentiel de pièces rares Hermès, Chanel, Dior, Loro Piana, Chrome Hearts, Prada, Bottega Veneta. Livraison mondiale sécurisée." />
+
+<link rel="icon" type="image/png" href="logo.png" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Montserrat:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet" />
+
+<style>
+  :root{
+    --bg:#111118;
+    --bg-warm:#2A2A2A;
+    --navy:#172A4B;
+    --gold:#C9A96E;
+    --gold-light:#E8D5A3;
+    --white:#FFFFFF;
+    --muted:rgba(255,255,255,0.5);
+    --line:rgba(201,169,110,0.18);
+    --maxw:1200px;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box}
+
+  html{scroll-behavior:smooth}
+
+  body{
+    background:var(--bg);
+    color:var(--white);
+    font-family:'Montserrat',sans-serif;
+    font-weight:300;
+    line-height:1.6;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  img{display:block;max-width:100%}
+
+  a{color:inherit;text-decoration:none}
+
+  ::selection{background:var(--gold);color:var(--bg)}
+
+  /* ---------- Typography helpers ---------- */
+  .serif{font-family:'Cormorant Garamond',serif;font-weight:300}
+  .script{font-family:'Pinyon Script',cursive;font-weight:400}
+
+  .eyebrow{
+    font-size:.72rem;
+    letter-spacing:.3em;
+    text-transform:uppercase;
+    color:var(--gold);
+    font-weight:400;
+  }
+
+  .section-title{
+    font-family:'Cormorant Garamond',serif;
+    font-weight:300;
+    font-size:clamp(1.6rem,3vw,2.4rem);
+    letter-spacing:.28em;
+    text-transform:uppercase;
+    text-align:center;
+    color:var(--white);
+  }
+  .section-title::after{
+    content:"";
+    display:block;
+    width:54px;height:1px;
+    background:var(--gold);
+    margin:18px auto 0;
+    opacity:.7;
+  }
+
+  .container{max-width:var(--maxw);margin:0 auto;padding:0 32px}
+
+  section{position:relative}
+
+  /* ---------- NAV ---------- */
+  .nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 40px;
+    transition:background .4s ease,padding .4s ease,border-color .4s ease;
+    border-bottom:1px solid transparent;
+  }
+  .nav.scrolled{
+    background:rgba(17,17,24,.85);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    padding:12px 40px;
+    border-bottom:1px solid var(--line);
+  }
+  .nav-logo{display:flex;align-items:center;gap:12px}
+  .nav-logo img{width:46px;height:46px;border-radius:50%}
+  .nav-logo .brand{display:flex;flex-direction:column;line-height:1}
+  .nav-logo .brand .name{font-family:'Pinyon Script',cursive;font-size:1.8rem;color:var(--white)}
+  .nav-logo .brand .sub{font-size:.6rem;letter-spacing:.25em;color:var(--muted);text-transform:uppercase;margin-top:2px}
+
+  .nav-links{display:flex;gap:34px}
+  .nav-links a{
+    font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--muted);transition:color .3s ease;position:relative;
+  }
+  .nav-links a::after{
+    content:"";position:absolute;left:0;bottom:-6px;width:0;height:1px;
+    background:var(--gold);transition:width .3s ease;
+  }
+  .nav-links a:hover{color:var(--white)}
+  .nav-links a:hover::after{width:100%}
+
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;
+    padding:13px 26px;cursor:pointer;border:1px solid var(--gold);
+    transition:all .35s ease;background:transparent;color:var(--gold);
+    font-family:'Montserrat',sans-serif;font-weight:400;
+  }
+  .btn:hover{background:var(--gold);color:var(--bg)}
+  .btn-solid{background:var(--gold);color:var(--bg)}
+  .btn-solid:hover{background:var(--gold-light);border-color:var(--gold-light)}
+  .btn-ghost{border-color:rgba(255,255,255,.25);color:var(--white)}
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold);background:transparent}
+
+  .nav-burger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px}
+  .nav-burger span{width:26px;height:1.5px;background:var(--white);transition:.3s}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:100vh;display:flex;align-items:center;
+    padding:120px 0 60px;overflow:hidden;
+    background:
+      radial-gradient(900px 600px at 78% 42%, rgba(23,42,75,.55), transparent 60%),
+      radial-gradient(600px 500px at 5% 0%, rgba(23,42,75,.35), transparent 55%),
+      linear-gradient(180deg,#0d0d14 0%, #15151d 100%);
+  }
+  .hero-inner{
+    display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;
+    max-width:var(--maxw);margin:0 auto;padding:0 40px;width:100%;
+  }
+  /* decorative vertical line */
+  .hero-line{
+    position:absolute;left:40px;top:30%;width:1px;height:230px;
+    background:linear-gradient(180deg,transparent,var(--gold),transparent);
+    opacity:.55;
+  }
+  .hero-content{position:relative;z-index:2}
+  .hero-content .eyebrow{display:block;margin-bottom:22px}
+  .hero h1{
+    font-family:'Cormorant Garamond',serif;font-weight:300;
+    font-size:clamp(2.8rem,6vw,5rem);line-height:1.02;
+    text-transform:uppercase;letter-spacing:.02em;margin-bottom:6px;
+  }
+  .hero h1 em{font-style:italic;color:var(--gold);font-weight:400}
+  .hero .script-sub{
+    font-family:'Pinyon Script',cursive;
+    font-size:clamp(2rem,4vw,3rem);color:var(--gold-light);
+    margin:6px 0 26px;line-height:1;
+  }
+  .hero p.lead{color:var(--muted);max-width:430px;margin-bottom:36px;font-size:.95rem}
+  .hero-cta{display:flex;gap:16px;flex-wrap:wrap}
+
+  /* floating cards */
+  .hero-visual{position:relative;height:560px}
+  .orb{
+    position:absolute;top:50%;left:50%;width:520px;height:520px;
+    transform:translate(-50%,-50%);border-radius:50%;
+    background:radial-gradient(circle, rgba(23,42,75,.9) 0%, rgba(23,42,75,.25) 45%, transparent 70%);
+    filter:blur(8px);z-index:0;
+    animation:orbPulse 8s ease-in-out infinite;
+  }
+  @keyframes orbPulse{0%,100%{opacity:.7;transform:translate(-50%,-50%) scale(1)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}}
+
+  .float-card{
+    position:absolute;border-radius:14px;overflow:hidden;z-index:2;
+    box-shadow:0 30px 60px rgba(0,0,0,.55);
+    border:1px solid rgba(201,169,110,.25);
+    background:#1a1a22;
+    will-change:transform;
+  }
+  .float-card img{width:100%;height:100%;object-fit:cover}
+  .float-card::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.45));
+  }
+  .fc1{width:200px;height:240px;top:10px;left:18%;animation:float1 7s ease-in-out infinite}
+  .fc2{width:190px;height:250px;top:60px;right:4%;animation:float2 8s ease-in-out infinite}
+  .fc3{width:210px;height:215px;bottom:70px;left:6%;animation:float3 7.5s ease-in-out infinite}
+  .fc4{width:185px;height:235px;bottom:20px;right:14%;animation:float4 8.5s ease-in-out infinite}
+
+  @keyframes float1{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-22px) rotate(-1deg)}}
+  @keyframes float2{0%,100%{transform:translateY(0) rotate(4deg)}50%{transform:translateY(-26px) rotate(2deg)}}
+  @keyframes float3{0%,100%{transform:translateY(0) rotate(2deg)}50%{transform:translateY(-18px) rotate(4deg)}}
+  @keyframes float4{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-24px) rotate(-2deg)}}
+
+  /* scroll indicator */
+  .scroll-ind{
+    position:absolute;left:40px;bottom:34px;display:flex;flex-direction:column;
+    align-items:center;gap:12px;z-index:3;
+  }
+  .scroll-ind .label{
+    writing-mode:vertical-rl;font-size:.6rem;letter-spacing:.3em;
+    text-transform:uppercase;color:var(--muted);
+  }
+  .scroll-ind .bar{position:relative;width:1px;height:60px;background:rgba(255,255,255,.18);overflow:hidden}
+  .scroll-ind .bar::after{
+    content:"";position:absolute;top:0;left:0;width:100%;height:30%;background:var(--gold);
+    animation:scrollBar 2.2s ease-in-out infinite;
+  }
+  @keyframes scrollBar{0%{transform:translateY(-100%)}100%{transform:translateY(330%)}}
+
+  /* ---------- MARQUEE ---------- */
+  .marquee{
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    background:#0e0e15;padding:24px 0;overflow:hidden;white-space:nowrap;
+  }
+  .marquee-track{display:inline-flex;align-items:center;animation:marquee 28s linear infinite}
+  .marquee:hover .marquee-track{animation-play-state:paused}
+  .marquee-track span{
+    font-family:'Cormorant Garamond',serif;font-weight:400;
+    font-size:1.15rem;letter-spacing:.28em;text-transform:uppercase;
+    color:rgba(255,255,255,.78);padding:0 4px;
+  }
+  .marquee-track .dot{color:var(--gold);font-size:1rem;padding:0 26px}
+  .marquee-track img.brand-logo{
+    height:30px;width:auto;padding:0 4px;
+    filter:brightness(0) invert(1);
+    opacity:.7;transition:opacity .3s ease;
+    -webkit-user-drag:none;user-select:none;
+  }
+  .marquee:hover img.brand-logo{opacity:.95}
+  @keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+  /* ---------- PROCESSUS ---------- */
+  .processus{padding:110px 0}
+  .process-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:64px}
+  .process-card{
+    position:relative;padding:48px 34px 42px;border:1px solid rgba(255,255,255,.07);
+    background:linear-gradient(180deg,rgba(255,255,255,.015),transparent);
+    overflow:hidden;transition:border-color .4s ease,transform .4s ease;
+  }
+  .process-card:hover{border-color:var(--gold);transform:translateY(-4px)}
+  .process-card .num{
+    position:absolute;top:14px;right:24px;font-family:'Cormorant Garamond',serif;
+    font-size:5.5rem;font-weight:300;color:rgba(201,169,110,.10);line-height:1;
+  }
+  .process-card .icon{width:48px;height:48px;color:var(--gold);margin-bottom:24px}
+  .process-card h3{
+    font-family:'Montserrat',sans-serif;font-weight:400;font-size:.95rem;
+    letter-spacing:.2em;text-transform:uppercase;margin-bottom:16px;
+  }
+  .process-card p{color:var(--muted);font-size:.9rem}
+
+  /* ---------- MAISONS ---------- */
+  .maisons{padding:90px 0 110px}
+  .maisons-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:60px;
+  }
+  .maison-card{
+    position:relative;display:flex;flex-direction:column;align-items:center;
+    justify-content:center;gap:18px;padding:44px 16px;
+    border:1px solid rgba(255,255,255,.07);transition:all .4s ease;overflow:hidden;
+  }
+  .maison-card::after{
+    content:"";position:absolute;left:50%;bottom:0;width:0;height:2px;
+    background:var(--gold);transition:width .4s ease;transform:translateX(-50%);
+  }
+  .maison-card:hover{background:rgba(23,42,75,.55);border-color:rgba(201,169,110,.4)}
+  .maison-card:hover::after{width:70%}
+  .maison-logo{
+    width:auto;height:auto;
+    max-width:150px;max-height:52px;
+    filter:brightness(0) invert(1);
+    opacity:.65;transition:opacity .4s ease, transform .4s ease;
+  }
+  .maison-card:hover .maison-logo{opacity:1;transform:scale(1.06)}
+  .maison-card span.label{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+
+  /* spread last row of 7 nicely: 4 + 3 centered */
+  .maison-card.r2{grid-column:span 1}
+
+  /* ---------- GALERIE ---------- */
+  .galerie{padding:60px 0 110px}
+  .gallery-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:60px;
+  }
+  .gal-item{
+    position:relative;overflow:hidden;aspect-ratio:3/4;cursor:pointer;
+    border:1px solid rgba(255,255,255,.06);
+  }
+  .gal-item img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+  .gal-item:hover img{transform:scale(1.06)}
+  .gal-overlay{
+    position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;
+    padding:18px;opacity:0;transition:opacity .5s ease;
+    background:linear-gradient(180deg,transparent 40%,rgba(11,11,18,.85));
+  }
+  .gal-item:hover .gal-overlay{opacity:1}
+  .gal-overlay .g-brand{font-family:'Cormorant Garamond',serif;font-size:1.25rem;letter-spacing:.12em;color:var(--white)}
+  .gal-overlay .g-item{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+
+  /* ---------- SLOGAN ---------- */
+  .slogan{
+    background:
+      radial-gradient(700px 400px at 80% 50%, rgba(201,169,110,.10), transparent 60%),
+      var(--navy);
+    padding:110px 0;text-align:center;position:relative;overflow:hidden;
+    border-top:1px solid rgba(201,169,110,.18);border-bottom:1px solid rgba(201,169,110,.18);
+  }
+  .slogan h2{
+    font-family:'Pinyon Script',cursive;
+    font-size:clamp(3.2rem,8vw,6.5rem);color:var(--gold-light);line-height:1;
+    margin-bottom:40px;
+  }
+  .locs{display:flex;justify-content:center;align-items:center;gap:0;flex-wrap:wrap}
+  .loc{display:flex;align-items:center;gap:12px;padding:0 32px;position:relative}
+  .loc:not(:last-child)::after{content:"";position:absolute;right:0;top:50%;transform:translateY(-50%);width:1px;height:18px;background:rgba(255,255,255,.2)}
+  .loc .pulse{width:9px;height:9px;border-radius:50%;background:var(--gold);position:relative}
+  .loc .pulse::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1px solid var(--gold);animation:pulseRing 2s ease-out infinite}
+  .loc:nth-child(2) .pulse::after{animation-delay:.6s}
+  .loc:nth-child(3) .pulse::after{animation-delay:1.2s}
+  @keyframes pulseRing{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.8);opacity:0}}
+  .loc span{font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.85)}
+
+  /* ---------- CONTACT ---------- */
+  .contact{padding:110px 0}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+  .contact-left .eyebrow{display:block;margin-bottom:20px}
+  .contact-left h2{
+    font-family:'Cormorant Garamond',serif;font-weight:300;
+    font-size:clamp(1.8rem,3.5vw,2.8rem);line-height:1.1;margin-bottom:24px;letter-spacing:.04em;
+  }
+  .contact-left p{color:var(--muted);max-width:420px;margin-bottom:34px}
+  .badge{
+    display:inline-flex;align-items:center;gap:14px;padding:16px 24px;
+    border:1px solid var(--gold);
+  }
+  .badge svg{width:32px;height:32px;color:var(--gold);flex-shrink:0}
+  .badge .b-text{display:flex;flex-direction:column;line-height:1.3}
+  .badge .b-text strong{font-weight:400;font-size:.82rem;letter-spacing:.15em;text-transform:uppercase}
+  .badge .b-text span{font-size:.72rem;color:var(--muted);letter-spacing:.1em}
+
+  .contact-btns{display:flex;flex-direction:column;gap:16px}
+  .contact-btn{
+    display:flex;align-items:center;gap:18px;padding:22px 26px;
+    border:1px solid rgba(255,255,255,.1);transition:all .4s ease;background:rgba(255,255,255,.012);
+  }
+  .contact-btn:hover{border-color:var(--gold);background:rgba(23,42,75,.4)}
+  .contact-btn .c-icon{width:26px;height:26px;color:var(--gold);flex-shrink:0}
+  .contact-btn .c-label{flex:1;font-size:.85rem;letter-spacing:.2em;text-transform:uppercase;color:var(--white)}
+  .contact-btn .arrow{width:20px;height:20px;color:var(--muted);transition:transform .35s ease,color .35s ease}
+  .contact-btn:hover .arrow{transform:translateX(6px);color:var(--gold)}
+
+  /* ---------- FOOTER ---------- */
+  .footer{border-top:1px solid var(--line);background:#0b0b12;padding:42px 0 38px}
+  .footer-inner{display:flex;align-items:center;justify-content:space-between;gap:30px;flex-wrap:wrap}
+  .footer-logo{display:flex;align-items:center;gap:12px}
+  .footer-logo img{width:44px;height:44px;border-radius:50%}
+  .footer-logo .name{font-family:'Pinyon Script',cursive;font-size:1.6rem}
+  .footer-logo .sub{font-size:.58rem;letter-spacing:.25em;color:var(--muted);text-transform:uppercase}
+  .footer-links{display:flex;gap:26px;flex-wrap:wrap}
+  .footer-links a{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);transition:color .3s}
+  .footer-links a:hover{color:var(--gold)}
+  .footer-locs{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+  .footer-locs b{color:var(--gold);font-weight:400}
+  .footer-copy{text-align:center;margin-top:30px;font-size:.66rem;letter-spacing:.15em;color:rgba(255,255,255,.32)}
+
+  /* ---------- LOADER ---------- */
+  body.loading{overflow:hidden;height:100vh}
+  .loader{
+    position:fixed;inset:0;z-index:9999;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:42px;
+    background:
+      radial-gradient(700px 500px at 50% 38%, rgba(23,42,75,.55), transparent 65%),
+      linear-gradient(180deg,#0d0d14 0%,#15151d 100%);
+    transition:opacity .8s ease,visibility .8s ease;
+  }
+  .loader.done{opacity:0;visibility:hidden}
+
+  .loader-icons{display:flex;align-items:center;gap:34px}
+  .loader-icons svg{
+    width:46px;height:46px;color:var(--gold);
+    opacity:.18;transform:translateY(6px) scale(.92);
+    transition:none;
+  }
+  .loader-icons svg path,.loader-icons svg rect,
+  .loader-icons svg circle,.loader-icons svg line,.loader-icons svg polyline{
+    stroke-dasharray:140;stroke-dashoffset:140;
+    animation:drawIn 1.2s ease forwards;
+  }
+  @keyframes drawIn{to{stroke-dashoffset:0}}
+
+  /* sequential highlight cycle */
+  .loader-icons svg{animation:iconCycle 2.4s ease-in-out infinite}
+  .loader-icons svg:nth-child(1){animation-delay:0s}
+  .loader-icons svg:nth-child(2){animation-delay:.8s}
+  .loader-icons svg:nth-child(3){animation-delay:1.6s}
+  @keyframes iconCycle{
+    0%,66%,100%{opacity:.18;transform:translateY(6px) scale(.92)}
+    20%,46%{opacity:1;transform:translateY(0) scale(1.12);filter:drop-shadow(0 6px 14px rgba(201,169,110,.4))}
+  }
+
+  .loader-brand{font-family:'Pinyon Script',cursive;font-size:3.2rem;color:var(--white);line-height:1}
+  .loader-sub{font-size:.62rem;letter-spacing:.4em;text-transform:uppercase;color:var(--muted);margin-top:-26px}
+
+  .loader-bar{position:relative;width:180px;height:1px;background:rgba(255,255,255,.12);overflow:hidden}
+  .loader-bar::after{
+    content:"";position:absolute;top:0;left:0;height:100%;width:40%;
+    background:linear-gradient(90deg,transparent,var(--gold),transparent);
+    animation:loadSweep 1.3s ease-in-out infinite;
+  }
+  @keyframes loadSweep{0%{left:-40%}100%{left:100%}}
+
+  /* ---------- FAB WhatsApp mobile ---------- */
+  .fab-wa{
+    display:none;
+    position:fixed;bottom:24px;right:20px;z-index:200;
+    width:56px;height:56px;border-radius:50%;
+    background:#25D366;
+    align-items:center;justify-content:center;
+    box-shadow:0 6px 24px rgba(37,211,102,.45),0 2px 8px rgba(0,0,0,.35);
+    transition:transform .25s ease,box-shadow .25s ease;
+  }
+  .fab-wa:hover{transform:scale(1.1);box-shadow:0 10px 32px rgba(37,211,102,.55),0 4px 12px rgba(0,0,0,.4)}
+  .fab-wa:active{transform:scale(.95)}
+  .fab-wa svg{width:28px;height:28px;color:#fff}
+  .fab-wa .fab-ping{
+    position:absolute;top:0;right:0;width:14px;height:14px;
+    background:#fff;border-radius:50%;border:2px solid #25D366;
+    animation:fabPing 2s ease-out infinite;
+  }
+  @keyframes fabPing{0%{transform:scale(1);opacity:1}70%{transform:scale(2);opacity:0}100%{transform:scale(1);opacity:0}}
+
+  @media(max-width:768px){.fab-wa{display:flex}}
+
+  /* ---------- Scroll reveal ---------- */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+  .reveal.visible{opacity:1;transform:none}
+
+  /* ---------- Responsive ---------- */
+  @media(max-width:980px){
+    .process-grid{grid-template-columns:1fr 1fr}
+    .maisons-grid{grid-template-columns:repeat(3,1fr)}
+    .gallery-grid{grid-template-columns:repeat(3,1fr)}
+  }
+  @media(max-width:768px){
+    .nav{padding:14px 20px}
+    .nav.scrolled{padding:10px 20px}
+    .nav-links{
+      position:fixed;top:0;right:0;height:100vh;width:75%;max-width:320px;
+      background:rgba(13,13,20,.97);backdrop-filter:blur(16px);
+      flex-direction:column;justify-content:center;gap:30px;padding:40px;
+      transform:translateX(100%);transition:transform .4s ease;border-left:1px solid var(--line);
+    }
+    .nav-links.open{transform:translateX(0)}
+    .nav-links a{font-size:1rem}
+    .nav-burger{display:flex;z-index:101}
+    .nav .btn-nav{display:none}
+
+    .hero{padding:110px 0 50px}
+    .hero-inner{grid-template-columns:1fr;gap:10px}
+    .hero-line{display:none}
+    .hero-visual{height:420px;order:2;margin-top:20px}
+    .orb{width:360px;height:360px}
+    .fc1{width:140px;height:170px;left:6%}
+    .fc2{width:135px;height:175px;right:2%}
+    .fc3{width:150px;height:155px;left:2%}
+    .fc4{width:130px;height:165px;right:8%}
+    .scroll-ind{display:none}
+    .hero-cta{justify-content:flex-start}
+
+    .process-grid{grid-template-columns:1fr}
+    .maisons-grid{grid-template-columns:repeat(2,1fr)}
+    .gallery-grid{grid-template-columns:repeat(2,1fr)}
+    .contact-grid{grid-template-columns:1fr;gap:48px}
+    .container{padding:0 20px}
+    .hero-inner{padding:0 20px}
+    .footer-inner{flex-direction:column;text-align:center;gap:22px}
+    .processus,.maisons,.galerie,.contact,.slogan{padding:70px 0}
+  }
+</style>
+</head>
+<body class="loading">
+
+<!-- ================= LOADER ================= -->
+<div class="loader" id="loader">
+  <div class="loader-icons">
+    <!-- Sac / handbag -->
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6 8h12l1 12H5L6 8z"/>
+      <path d="M9 8V6a3 3 0 0 1 6 0v2"/>
+    </svg>
+    <!-- Montre / watch -->
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="6"/>
+      <polyline points="12 9 12 12 14 13"/>
+      <path d="M9 6l.5-3h5L15 6"/>
+      <path d="M9 18l.5 3h5l.5-3"/>
+    </svg>
+    <!-- Chaussure / sneaker -->
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M2 17h20a0 0 0 0 1 0 0v0a2 2 0 0 1-2 2H3a1 1 0 0 1-1-1v-1z"/>
+      <path d="M2 17v-3l5-3 2 2 4-3 5 4a4 4 0 0 1 4 4"/>
+      <line x1="7" y1="11" x2="9" y2="13"/>
+    </svg>
+  </div>
+  <div>
+    <div class="loader-brand">Slaven</div>
+  </div>
+  <div class="loader-bar"></div>
+</div>
+
+<!-- ================= NAV ================= -->
+<nav class="nav" id="nav">
+  <a href="#hero" class="nav-logo">
+    <span class="brand">
+      <span class="name">Slaven</span>
+      <span class="sub">slaven.luxury</span>
+    </span>
+  </a>
+  <div class="nav-links" id="navLinks">
+    <a href="#hero">Accueil</a>
+    <a href="#processus">Processus</a>
+    <a href="#maisons">Maisons</a>
+    <a href="#galerie">Galerie</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a href="https://wa.me/message/HCE3A3NW3S67P1" target="_blank" rel="noopener" class="btn btn-nav">Faire une demande</a>
+  <div class="nav-burger" id="burger"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="hero">
+  <span class="hero-line"></span>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <span class="eyebrow">Luxury Personal Shopper</span>
+      <h1>L'exclusivité<br/>est un <em>service</em></h1>
+      <div class="script-sub">You want, just ask</div>
+      <p class="lead">Accédez aux pièces les plus désirables. Sourcing confidentiel, service sur-mesure et livraison mondiale, en toute discrétion.</p>
+      <div class="hero-cta">
+        <a href="https://wa.me/message/HCE3A3NW3S67P1" target="_blank" rel="noopener" class="btn btn-solid">Faire une demande</a>
+        <a href="#processus" class="btn btn-ghost">Découvrir le service</a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="orb"></div>
+      <div class="float-card fc1">
+        <img src="720972290_18077049308447293_7407787039973640206_n.jpg" alt="Hermès Birkin noir" width="200" height="240" />
+      </div>
+      <div class="float-card fc2">
+        <img src="722768834_18077049500447293_4332431444464284354_n.jpg" alt="Hermès Kelly gold" width="190" height="250" loading="lazy" />
+      </div>
+      <div class="float-card fc3">
+        <img src="722910575_18077269229447293_5110118732795572923_n.jpg" alt="Rolex GMT-Master II" width="210" height="215" loading="lazy" />
+      </div>
+      <div class="float-card fc4">
+        <img src="718099376_18075872021447293_6710995620446790985_n.jpg" alt="Bottega Veneta sneakers" width="185" height="235" loading="lazy" />
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-ind">
+    <span class="label">Scroll</span>
+    <span class="bar"></span>
+  </div>
+</section>
+
+<!-- ================= MARQUEE ================= -->
+<div class="marquee">
+  <div class="marquee-track">
+    <img class="brand-logo" src="logos/hermes.png" alt="Hermès" /><span class="dot">•</span>
+    <img class="brand-logo" src="logos/loro-piana.png" alt="Loro Piana" /><span class="dot">•</span>
+    <img class="brand-logo" src="logos/chrome-hearts.png" alt="Chrome Hearts" /><span class="dot">•</span>
+    <img class="brand-logo" src="logos/prada.png" alt="Prada" /><span class="dot">•</span>
+    <img class="brand-logo" src="logos/chanel.png" alt="Chanel" /><span class="dot">•</span>
+    <img class="brand-logo" src="logos/bottega-veneta.png" alt="Bottega Veneta" /><span class="dot">•</span>
+    <img class="brand-logo" src="logos/dior.png" alt="Dior" /><span class="dot">•</span>
+    <img class="brand-logo" src="logos/rolex.png" alt="Rolex" /><span class="dot">•</span>
+    <!-- duplicate for seamless loop -->
+    <img class="brand-logo" src="logos/hermes.png" alt="Hermès" /><span class="dot">•</span>
+    <img class="brand-logo" src="logos/loro-piana.png" alt="Loro Piana" /><span class="dot">•</span>
+    <img class="brand-logo" src="logos/chrome-hearts.png" alt="Chrome Hearts" /><span class="dot">•</span>
+    <img class="brand-logo" src="logos/prada.png" alt="Prada" /><span class="dot">•</span>
+    <img class="brand-logo" src="logos/chanel.png" alt="Chanel" /><span class="dot">•</span>
+    <img class="brand-logo" src="logos/bottega-veneta.png" alt="Bottega Veneta" /><span class="dot">•</span>
+    <img class="brand-logo" src="logos/dior.png" alt="Dior" /><span class="dot">•</span>
+    <img class="brand-logo" src="logos/rolex.png" alt="Rolex" /><span class="dot">•</span>
+  </div>
+</div>
+
+<!-- ================= PROCESSUS ================= -->
+<section class="processus" id="processus">
+  <div class="container">
+    <h2 class="section-title reveal">Notre processus</h2>
+    <div class="process-grid">
+      <div class="process-card reveal">
+        <span class="num">01</span>
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        <h3>Votre demande</h3>
+        <p>Vous nous partagez votre recherche. Chaque détail compte pour cibler la pièce parfaite.</p>
+      </div>
+      <div class="process-card reveal">
+        <span class="num">02</span>
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <h3>Sourcing exclusif</h3>
+        <p>Nous mobilisons notre réseau mondial pour trouver des pièces rares, même introuvables.</p>
+      </div>
+      <div class="process-card reveal">
+        <span class="num">03</span>
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <h3>Livraison mondiale</h3>
+        <p>Contrôle, authentification et livraison sécurisée partout dans le monde, en toute discrétion.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MAISONS ================= -->
+<section class="maisons" id="maisons">
+  <div class="container">
+    <h2 class="section-title reveal">Maisons travaillées</h2>
+    <div class="maisons-grid">
+      <div class="maison-card reveal"><img class="maison-logo" src="logos/hermes.png" alt="Hermès" /></div>
+      <div class="maison-card reveal"><img class="maison-logo" src="logos/loro-piana.png" alt="Loro Piana" /></div>
+      <div class="maison-card reveal"><img class="maison-logo" src="logos/chrome-hearts.png" alt="Chrome Hearts" /></div>
+      <div class="maison-card reveal"><img class="maison-logo" src="logos/prada.png" alt="Prada" /></div>
+      <div class="maison-card reveal"><img class="maison-logo" src="logos/chanel.png" alt="Chanel" /></div>
+      <div class="maison-card reveal"><img class="maison-logo" src="logos/bottega-veneta.png" alt="Bottega Veneta" /></div>
+      <div class="maison-card reveal"><img class="maison-logo" src="logos/dior.png" alt="Dior" /></div>
+      <div class="maison-card reveal"><img class="maison-logo" src="logos/rolex.png" alt="Rolex" /></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GALERIE ================= -->
+<section class="galerie" id="galerie">
+  <div class="container">
+    <h2 class="section-title reveal">Pièces sourcées</h2>
+    <div class="gallery-grid">
+      <div class="gal-item reveal">
+        <img src="724170308_18077049461447293_6371360616834510197_n.jpg" alt="Hermès Birkin bleu" loading="lazy" />
+        <div class="gal-overlay"><span class="g-brand">Hermès</span><span class="g-item">Birkin · Gold Hardware</span></div>
+      </div>
+      <div class="gal-item reveal">
+        <img src="723948248_18077269310447293_8828139928788886394_n.jpg" alt="Rolex GMT-Master II Pepsi" loading="lazy" />
+        <div class="gal-overlay"><span class="g-brand">Rolex</span><span class="g-item">GMT-Master II · Pepsi</span></div>
+      </div>
+      <div class="gal-item reveal">
+        <img src="722953929_18077047610447293_373305734194328216_n.jpg" alt="Hermès Kelly pochette" loading="lazy" />
+        <div class="gal-overlay"><span class="g-brand">Hermès</span><span class="g-item">Kelly Pochette</span></div>
+      </div>
+      <div class="gal-item reveal">
+        <img src="725767526_18077666951447293_4923531655446372256_n.jpg" alt="Chrome Hearts tank" loading="lazy" />
+        <div class="gal-overlay"><span class="g-brand">Chrome Hearts</span><span class="g-item">Ribbed Tank</span></div>
+      </div>
+      <div class="gal-item reveal">
+        <img src="732764214_18078962678447293_8402307023920140430_n.jpg" alt="Audemars Piguet Royal Oak" loading="lazy" />
+        <div class="gal-overlay"><span class="g-brand">Audemars Piguet</span><span class="g-item">Royal Oak Offshore</span></div>
+      </div>
+      <div class="gal-item reveal">
+        <img src="722953917_18077176460447293_8575083361612973165_n.jpg" alt="Travis Scott Air Jordan 1 Low" loading="lazy" />
+        <div class="gal-overlay"><span class="g-brand">Travis Scott</span><span class="g-item">Air Jordan 1 Low</span></div>
+      </div>
+      <div class="gal-item reveal">
+        <img src="722407751_18077047946447293_5562775269964455664_n.jpg" alt="Hermès Evelyne" loading="lazy" />
+        <div class="gal-overlay"><span class="g-brand">Hermès</span><span class="g-item">Evelyne · Bleu Jean</span></div>
+      </div>
+      <div class="gal-item reveal">
+        <img src="719252113_18075871541447293_4826617227107597216_n.jpg" alt="Hermès sandales Chypre" loading="lazy" />
+        <div class="gal-overlay"><span class="g-brand">Hermès</span><span class="g-item">Sandales Chypre</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SLOGAN ================= -->
+<section class="slogan">
+  <div class="container">
+    <h2 class="reveal">You want, just ask</h2>
+    <div class="locs reveal">
+      <div class="loc"><span class="pulse"></span><span>Paris (FR)</span></div>
+      <div class="loc"><span class="pulse"></span><span>Monaco</span></div>
+      <div class="loc"><span class="pulse"></span><span>Worldwide</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-left reveal">
+        <span class="eyebrow">Contactez-nous</span>
+        <h2>Un besoin spécifique ?<br/>Une pièce en tête ?</h2>
+        <p>Discrétion, réactivité et exigence sont au cœur de chaque demande. Écrivez-nous et accédez à un sourcing sur-mesure.</p>
+        <div class="badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <div class="b-text">
+            <strong>Livraison mondiale</strong>
+            <span>Sécurisée &amp; assurée</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-btns reveal">
+        <a href="https://wa.me/message/HCE3A3NW3S67P1" target="_blank" rel="noopener" class="contact-btn">
+          <svg class="c-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          <span class="c-label">WhatsApp</span>
+          <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+        <a href="https://www.instagram.com/slavenluxury/" target="_blank" rel="noopener" class="contact-btn">
+          <svg class="c-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          <span class="c-label">Instagram</span>
+          <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+        <a href="http://www.tiktok.com/@slavenluxury" target="_blank" rel="noopener" class="contact-btn">
+          <svg class="c-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+          <span class="c-label">TikTok</span>
+          <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAB WHATSAPP ================= -->
+<a href="https://wa.me/message/HCE3A3NW3S67P1" target="_blank" rel="noopener" class="fab-wa" aria-label="Nous contacter sur WhatsApp">
+  <span class="fab-ping"></span>
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.562 4.14 1.535 5.875L.057 23.272a.75.75 0 0 0 .92.918l5.4-1.63A11.946 11.946 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.73 9.73 0 0 1-5.27-1.545l-.378-.228-3.922 1.183 1.13-3.83-.247-.394A9.718 9.718 0 0 1 2.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg>
+</a>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <a href="#hero" class="footer-logo">
+        <span>
+          <span class="name" style="display:block">Slaven</span>
+          <span class="sub">slaven.luxury</span>
+        </span>
+      </a>
+      <div class="footer-links">
+        <a href="#hero">Accueil</a>
+        <a href="#processus">Processus</a>
+        <a href="#maisons">Maisons</a>
+        <a href="#galerie">Galerie</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="footer-locs"><b>Paris (FR)</b> · <b>Monaco</b> · <b>Worldwide</b></div>
+    </div>
+    <div class="footer-copy">© 2024 slaven.luxury — Tous droits réservés.</div>
+  </div>
+</footer>
+
+<script>
+  // Loader: dismiss once page is ready (min display time for the animation)
+  window.addEventListener('load', () => {
+    const loader = document.getElementById('loader');
+    const start = Number(loader.dataset.start || Date.now());
+    const minTime = 1800; // let the motion play at least this long
+    const wait = Math.max(0, minTime - (Date.now() - start));
+    setTimeout(() => {
+      loader.classList.add('done');
+      document.body.classList.remove('loading');
+      loader.addEventListener('transitionend', () => loader.remove(), { once: true });
+    }, wait);
+  });
+  document.getElementById('loader').dataset.start = Date.now();
+
+  // Nav scroll state
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Mobile menu
+  const burger = document.getElementById('burger');
+  const navLinks = document.getElementById('navLinks');
+  burger.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a =>
+    a.addEventListener('click', () => navLinks.classList.remove('open'))
+  );
+
+  // Scroll reveal with staggered delay
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        const siblings = [...entry.target.parentElement.querySelectorAll('.reveal')];
+        const idx = siblings.indexOf(entry.target);
+        entry.target.style.transitionDelay = (Math.max(0, idx) * 0.08) + 's';
+        entry.target.classList.add('visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
